@@ -27,7 +27,7 @@ python3 scripts/moky.py deploy dist --name star-catch --title 接星星 --intro 
 python3 scripts/moky.py remove star-catch --yes    # 下架：地址立刻失效，执行前必须得到用户同意
 ```
 
-- 审核流程：私有 → 满 20 位玩家 → 审核中 → 通过后国内外两个站同步公开；未通过会显示原因。
+- 推荐流程：已上架 → 满 20 位玩家 → 新品推荐审核中 → 进入国内外两个站首页「新品推荐」；没通过会显示原因，改好重新发布再次审核。
 - 收费设置：`python3 scripts/moky.py price star-catch --mode buyout --credits 10 --trial 5`（国内支付开通后开始收费）。
 - 官方接口一览：[`docs/api.md`](docs/api.md)。
 

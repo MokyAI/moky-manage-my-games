@@ -53,14 +53,14 @@ Answer the user in their own language; the tool prints Chinese, so translate wha
 
 **The improve loop.** Use the report to decide the next move, then act:
 
-- private and short of 20 players → share the play URL (groups, social posts, a short gameplay clip). Players must sign in to Moky to play a private game, so tell them that when sharing; the developer's own plays don't count toward the 20;
+- live but short of 20 players → share the play URL to reach New Releases (新品推荐) (groups, social posts, a short gameplay clip). Players sign in to Moky to play, so mention that when sharing; the developer's own plays don't count toward the 20;
 - rejected → fix what the note says and redeploy with the same name;
 - no opens lately → better cover and intro, or a new feature; redeploy and compare next week's report;
 - falling new players → ship an update; rerun `report` after a week.
 
 The report states its exact date range (Beijing time, rolling days including today) — use those dates when the user says "this week". `status`/`report` show when the game was last deployed or updated; a game that was updated today may have been first published earlier.
 
-Review states from `status`: private (fewer than 20 players) → in review → public on both Moky sites, or rejected with a reason. Pricing: `python3 scripts/moky.py price NAME --mode free|per_play|buyout --credits N --trial MINUTES` (paid: 1–9999 credits, 0–30 trial minutes). Confirm the price with the user first; charging starts once payments open in China. The official API is listed in `docs/api.md`.
+Recommendation states from `status`: live (fewer than 20 players) → in review for New Releases → featured in New Releases on both Moky sites, or not approved with a reason (fix and redeploy to be reviewed again). Never call a live game "private". Pricing: `python3 scripts/moky.py price NAME --mode free|per_play|buyout --credits N --trial MINUTES` (paid: 1–9999 credits, 0–30 trial minutes). Confirm the price with the user first; charging starts once payments open in China. The official API is listed in `docs/api.md`.
 
 When the user is not around to answer questions, choose sensible values yourself, finish the job, and list every value you chose in the report.
 

@@ -15,6 +15,6 @@
 | `/sites/submit` | POST `{"key","name","title","intro","cat","cover"?, "mode":"frame"}` | 是 | 链接游戏：提交 |
 | `/catalog?ext=1` | GET | 否（Moky 技能调用前都要先登录） | 平台的游戏目录 |
 
-`status`：`uploading` / `queued` → `live`（或 `failed`）；`removing` → `removed`。`review`：`none`（不到 20 位玩家）/ `pending`（审核中）/ `ok`（已公开）/ `rejected`（未通过，原因在 `review_note`）。
+`status`：`uploading` / `queued` → `live`（或 `failed`）；`removing` → `removed`。`review`（新品推荐）：`none`（已上架，不到 20 位玩家）/ `pending`（审核中）/ `ok`（已公开）/ `rejected`（未通过，原因在 `review_note`）。
 
 限流、大小限制和错误码的完整说明见 [moky-deploy-ai-games-free 的 docs/deploy.md](https://github.com/MokyAI/moky-deploy-ai-games-free/blob/main/docs/deploy.md) 和 [moky-release-ai-games-free 的 docs/integrate.md](https://github.com/MokyAI/moky-release-ai-games-free/blob/main/docs/integrate.md)。

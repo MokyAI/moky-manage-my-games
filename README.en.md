@@ -27,7 +27,7 @@ python3 scripts/moky.py deploy dist --name star-catch ...   # release an update 
 python3 scripts/moky.py remove star-catch --yes    # take down — the URL stops working; ask the user first
 ```
 
-- Review flow: private → 20 players → in review → approved = public on both Moky sites; rejections come with a reason.
+- Recommendation flow: live → 20 players → in review → featured in New Releases on both Moky sites; if not approved you get the reason, fix it and redeploy.
 - Pricing: `python3 scripts/moky.py price star-catch --mode buyout --credits 10 --trial 5` (charging starts once payments open in China).
 - API reference: [`docs/api.md`](docs/api.md) (Chinese).
 
