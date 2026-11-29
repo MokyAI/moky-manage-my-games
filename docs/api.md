@@ -13,7 +13,9 @@
 | `/games/remove` | POST `{"name"}` | 是 | 下架 |
 | `/sites/key` | POST `{"url"}` | 是 | 链接游戏：领取接入密钥 |
 | `/sites/submit` | POST `{"key","name","title","intro","cat","cover"?, "mode":"frame"}` | 是 | 链接游戏：提交 |
-| `/catalog?ext=1` | GET | 否（Moky 技能调用前都要先登录） | 平台的游戏目录 |
+| `/catalog?ext=1` | GET | 否（Moky 技能调用前都要先登录） | 平台的游戏目录（官方和收录游戏） |
+| `/games/search?q=` | GET | 否（同上） | 搜索已上架的创作者作品，含还没进新品推荐的（`featured` 标出）；按名称、简介、分类、网址名匹配 |
+| `/games/fresh` | GET | 否（同上） | 首页「新品试玩」：已上架、还没进新品推荐的作品，按首次发布时间从新到旧 |
 
 `status`：`uploading` / `queued` → `live`（或 `failed`）；`removing` → `removed`。`review`（新品推荐）：`none`（已上架，不到 20 位玩家）/ `pending`（审核中）/ `ok`（已公开）/ `rejected`（未通过，原因在 `review_note`）。
 
