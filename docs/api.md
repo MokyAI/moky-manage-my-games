@@ -12,7 +12,7 @@
 | `/games/remove` | POST `{"name"}` | 是 | 下架 |
 | `/sites/key` | POST `{"url"}` | 是 | 链接游戏：领取接入密钥 |
 | `/sites/submit` | POST `{"key","name","title","intro","cat","cover"?, "mode":"frame"}` | 是 | 链接游戏：提交 |
-| `/catalog?ext=1` | GET | 否 | 平台公开的游戏目录 |
+| `/catalog?ext=1` | GET | 否（Moky 技能调用前都要先登录） | 平台的游戏目录 |
 
 `status`：`uploading` / `queued` → `live`（或 `failed`）；`removing` → `removed`。`review`：`none`（不到 20 位玩家）/ `pending`（审核中）/ `ok`（已公开）/ `rejected`（未通过，原因在 `review_note`）。
 

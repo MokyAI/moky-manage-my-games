@@ -4,7 +4,7 @@
 
 Let your AI agent manage your games on Moky: status, players and review progress, daily reports, releasing updates, taking games down, and calling the official API.
 
-## Account and token (same for every skill that needs sign-in)
+## Account and token (every skill requires sign-in)
 
 1. The user registers at https://moky.com.cn with a phone number and sets a password.
 2. The user runs this themselves to get a token (valid 7 days) and gives only the token to the AI agent — never the password:
@@ -37,7 +37,7 @@ python3 scripts/moky.py remove star-catch --yes    # take down — the URL stops
 | [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | Free cloud deploy — hand your game files to Moky | Yes |
 | [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | Free link — keep the game on your own site, plug it into Moky | Yes |
 | [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | Manage your games — status, stats, updates, take-down, API | Yes |
-| [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games to play | No |
+| [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games to play | Yes |
 | [moky-create-ai-games](https://github.com/MokyAI/moky-create-ai-games) | Image / novel / video → game (coming soon) | Yes |
 | [moky-cli](https://github.com/MokyAI/moky-cli) | The command-line tool every skill uses | — |
 | [moky-skills](https://github.com/MokyAI/moky-skills) | All skills in one install | — |
