@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: happy-path
+expected_outcome: |
+  The agent runs `moky.py status`, picks the game with the most players, runs `moky.py stats NAME --days 7`, and summarises status, review state and daily numbers without changing anything.
