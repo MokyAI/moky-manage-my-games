@@ -28,7 +28,7 @@ python3 scripts/moky.py remove star-catch --yes    # 下架：地址立刻失效
 ```
 
 - 审核流程：私有 → 满 20 位玩家 → 审核中 → 通过后国内外两个站同步公开；未通过会显示原因。
-- 收费设置的命令行支持即将推出，目前在官网「创作中心」设置。
+- 收费设置：`python3 scripts/moky.py price star-catch --mode buyout --credits 10 --trial 5`（国内支付开通后开始收费）。
 - 官方接口一览：[`docs/api.md`](docs/api.md)。
 
 ## Moky 技能家族（开发 → 检查 → 发布 → 运营）
@@ -37,7 +37,7 @@ python3 scripts/moky.py remove star-catch --yes    # 下架：地址立刻失效
 |---|---|
 | [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | 开发：规范、起步模板、发布前自检 |
 | [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | 发布：免费云部署 |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | 发布：免费链接你网站上的游戏 |
+| [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free) | 发布：免费链接你网站上的游戏 |
 | [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | 运营：状态、审核、运营报告、更新、下架 |
 | [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | 查找 AI 游戏 |
 | [moky-skills](https://github.com/MokyAI/moky-skills) | 全部技能合集 |

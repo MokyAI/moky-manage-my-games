@@ -28,7 +28,7 @@ python3 scripts/moky.py remove star-catch --yes    # take down — the URL stops
 ```
 
 - Review flow: private → 20 players → in review → approved = public on both Moky sites; rejections come with a reason.
-- Pricing from the CLI is coming; for now use 创作中心 on the website.
+- Pricing: `python3 scripts/moky.py price star-catch --mode buyout --credits 10 --trial 5` (charging starts once payments open in China).
 - API reference: [`docs/api.md`](docs/api.md) (Chinese).
 
 ## The Moky skill family (build → check → publish → grow)
@@ -37,7 +37,7 @@ python3 scripts/moky.py remove star-catch --yes    # take down — the URL stops
 |---|---|
 | [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | Build: requirements, starter template, pre-flight check |
 | [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | Publish: free cloud deploy |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | Publish: link a game on your own site, free |
+| [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free) | Publish: link a game on your own site, free |
 | [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | Grow: status, review, reports, updates, take-down |
 | [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games |
 | [moky-skills](https://github.com/MokyAI/moky-skills) | Every skill in one place |

@@ -33,7 +33,7 @@ When the request is really about something else, hand over to the sibling skill 
 |---|---|---|
 | make a web game (or fix one) so it runs on Moky | moky-build | MokyAI/moky-build-ai-games |
 | host a finished game's files on Moky | moky-deploy | MokyAI/moky-deploy-ai-games-free |
-| plug a game already on their own site into Moky | moky-link | MokyAI/moky-link-ai-games-free |
+| plug a game already on their own site into Moky | moky-release | MokyAI/moky-release-ai-games-free |
 | check status, review, stats, reports; update or take down | moky-manage | MokyAI/moky-manage-my-games |
 | find games to play | moky-find | MokyAI/moky-find-ai-games |
 
@@ -47,7 +47,8 @@ Answer the user in their own language; the tool prints Chinese, so translate wha
 | Ops report: this period vs last, review state, next-step tips | `python3 scripts/moky.py report --days 7 --md` (one game: `report NAME`) |
 | Daily numbers for one game | `python3 scripts/moky.py stats NAME --days 30` |
 | Release an update — cloud deploy | `python3 scripts/moky.py deploy dist --name SAME-NAME ...` (see moky-deploy) |
-| Release an update — linked game | `python3 scripts/moky.py submit --key SAME-KEY --name SAME-NAME ...` (see moky-link) |
+| Release an update — linked game | `python3 scripts/moky.py submit --key SAME-KEY --name SAME-NAME ...` (see moky-release) |
+| Set pricing | `python3 scripts/moky.py price NAME --mode buyout --credits 10 --trial 5` — confirm with the user first |
 | Take a game down | `python3 scripts/moky.py remove NAME --yes` — only after the user explicitly says yes |
 
 **The improve loop.** Use the report to decide the next move, then act:
@@ -59,7 +60,7 @@ Answer the user in their own language; the tool prints Chinese, so translate wha
 
 The report states its exact date range (Beijing time, rolling days including today) — use those dates when the user says "this week". `status`/`report` show when the game was last deployed or updated; a game that was updated today may have been first published earlier.
 
-Review states from `status`: private (fewer than 20 players) → in review → public on both Moky sites, or rejected with a reason. Pricing from the CLI is coming; for now the user sets prices in 创作中心 on the website. The official API is listed in `docs/api.md`.
+Review states from `status`: private (fewer than 20 players) → in review → public on both Moky sites, or rejected with a reason. Pricing: `python3 scripts/moky.py price NAME --mode free|per_play|buyout --credits N --trial MINUTES` (paid: 1–9999 credits, 0–30 trial minutes). Confirm the price with the user first; charging starts once payments open in China. The official API is listed in `docs/api.md`.
 
 When the user is not around to answer questions, choose sensible values yourself, finish the job, and list every value you chose in the report.
 
