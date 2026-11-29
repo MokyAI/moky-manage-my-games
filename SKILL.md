@@ -31,9 +31,10 @@ When the request is really about something else, hand over to the sibling skill 
 
 | The user wants to… | Use |
 |---|---|
+| make a web game (or fix one) so it runs on Moky | moky-build |
 | host a finished game's files on Moky | moky-deploy |
 | plug a game already on their own site into Moky | moky-link |
-| check status, review, stats, update or take down their games | moky-manage |
+| check status, review, stats, reports; update or take down | moky-manage |
 | find games to play | moky-find |
 
 ## Steps
@@ -41,10 +42,18 @@ When the request is really about something else, hand over to the sibling skill 
 | Task | Command |
 |---|---|
 | List games, status, players, review state | `python3 scripts/moky.py status` |
-| Daily report (new players, opens) | `python3 scripts/moky.py stats NAME --days 30` |
+| Ops report: this period vs last, review state, next-step tips | `python3 scripts/moky.py report --days 7 --md` (one game: `report NAME`) |
+| Daily numbers for one game | `python3 scripts/moky.py stats NAME --days 30` |
 | Release an update — cloud deploy | `python3 scripts/moky.py deploy dist --name SAME-NAME ...` (see moky-deploy) |
 | Release an update — linked game | `python3 scripts/moky.py submit --key SAME-KEY --name SAME-NAME ...` (see moky-link) |
 | Take a game down | `python3 scripts/moky.py remove NAME --yes` — only after the user explicitly says yes |
+
+**The improve loop.** Use the report to decide the next move, then act:
+
+- private and short of 20 players → share the play URL (groups, social posts, a short gameplay clip);
+- rejected → fix what the note says and redeploy with the same name;
+- no opens lately → better cover and intro, or a new feature; redeploy and compare next week's report;
+- falling new players → ship an update; rerun `report` after a week.
 
 Review states from `status`: private (fewer than 20 players) → in review → public on both Moky sites, or rejected with a reason. Pricing from the CLI is coming; for now the user sets prices in 创作中心 on the website. The official API is listed in `docs/api.md`.
 

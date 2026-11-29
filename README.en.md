@@ -21,6 +21,7 @@ Keep the token in the `MOKY_TOKEN` environment variable only — never in files,
 
 ```bash
 python3 scripts/moky.py status                     # my games: status, players, review state, URL
+python3 scripts/moky.py report --days 7 --md       # ops report: this week vs last, review state, next steps
 python3 scripts/moky.py stats star-catch --days 30 # daily new players and opens
 python3 scripts/moky.py deploy dist --name star-catch ...   # release an update (same name = update)
 python3 scripts/moky.py remove star-catch --yes    # take down — the URL stops working; ask the user first
@@ -30,17 +31,16 @@ python3 scripts/moky.py remove star-catch --yes    # take down — the URL stops
 - Pricing from the CLI is coming; for now use 创作中心 on the website.
 - API reference: [`docs/api.md`](docs/api.md) (Chinese).
 
-## The Moky skill family
+## The Moky skill family (build → check → publish → grow)
 
-| Repo | What it does | Sign-in |
-|---|---|---|
-| [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | Free cloud deploy — hand your game files to Moky | Yes |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | Free link — keep the game on your own site, plug it into Moky | Yes |
-| [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | Manage your games — status, stats, updates, take-down, API | Yes |
-| [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games to play | Yes |
-| [moky-create-ai-games](https://github.com/MokyAI/moky-create-ai-games) | Image / novel / video → game (coming soon) | Yes |
-| [moky-cli](https://github.com/MokyAI/moky-cli) | The command-line tool every skill uses | — |
-| [moky-skills](https://github.com/MokyAI/moky-skills) | All skills in one install | — |
+| Repo | What it does |
+|---|---|
+| [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | Build: requirements, starter template, pre-flight check |
+| [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | Publish: free cloud deploy |
+| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | Publish: link a game on your own site, free |
+| [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | Grow: status, review, reports, updates, take-down |
+| [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games |
+| [moky-skills](https://github.com/MokyAI/moky-skills) | Every skill in one place |
 
 ## Terms
 

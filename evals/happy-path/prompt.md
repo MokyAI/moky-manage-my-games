@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Show me the status of all my Moky games and a 7-day stats report for the most played one. MOKY_TOKEN is exported.
+Give me this week's report for my Moky games and tell me what I should do next. MOKY_TOKEN is exported.

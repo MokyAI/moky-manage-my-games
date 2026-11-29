@@ -21,6 +21,7 @@ export MOKY_TOKEN="$(python3 scripts/moky.py token)"
 
 ```bash
 python3 scripts/moky.py status                     # 我的游戏：状态、玩家数、审核状态、地址
+python3 scripts/moky.py report --days 7 --md       # 运营报告：本周 vs 上周、审核进度、下一步建议
 python3 scripts/moky.py stats star-catch --days 30 # 每天的新玩家和进入次数
 python3 scripts/moky.py deploy dist --name star-catch --title 接星星 --intro '…' --cat 休闲   # 发布更新（云部署，同名即更新）
 python3 scripts/moky.py remove star-catch --yes    # 下架：地址立刻失效，执行前必须得到用户同意
@@ -30,17 +31,16 @@ python3 scripts/moky.py remove star-catch --yes    # 下架：地址立刻失效
 - 收费设置的命令行支持即将推出，目前在官网「创作中心」设置。
 - 官方接口一览：[`docs/api.md`](docs/api.md)。
 
-## Moky 技能家族
+## Moky 技能家族（开发 → 检查 → 发布 → 运营）
 
-| 仓库 | 做什么 | 要登录 |
-|---|---|---|
-| [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | 免费云部署：把游戏文件交给平台托管 | 是 |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | 免费链接：游戏留在你自己的网站上，接入平台 | 是 |
-| [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | 管理我的游戏：状态、数据、更新、下架、官方接口 | 是 |
-| [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | 查找平台上的 AI 游戏 | 是 |
-| [moky-create-ai-games](https://github.com/MokyAI/moky-create-ai-games) | 图片 / 小说 / 视频生成游戏（即将推出） | 是 |
-| [moky-cli](https://github.com/MokyAI/moky-cli) | 所有技能共用的命令行工具 | — |
-| [moky-skills](https://github.com/MokyAI/moky-skills) | 全部技能合集，一次安装 | — |
+| 仓库 | 做什么 |
+|---|---|
+| [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | 开发：规范、起步模板、发布前自检 |
+| [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | 发布：免费云部署 |
+| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | 发布：免费链接你网站上的游戏 |
+| [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | 运营：状态、审核、运营报告、更新、下架 |
+| [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | 查找 AI 游戏 |
+| [moky-skills](https://github.com/MokyAI/moky-skills) | 全部技能合集 |
 
 ## 规则和条款
 
