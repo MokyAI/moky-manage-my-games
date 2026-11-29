@@ -1,20 +1,68 @@
 ---
 name: moky-manage
-description: Manage the user's games on Moky (蒙奇大陆) — list status, players and review state, daily stats reports, release updates, take games down, and call the official API. Use when the user asks about 我的游戏, 数据/报表, 审核状态, 更新/下架 a game on Moky.
+description: "Manage the user's games on Moky (蒙奇大陆): list status, players and review progress, pull daily stats reports, release updates, take games down, and call the official developer API. Requires the user's Moky login token (MOKY_TOKEN). Use this whenever the user asks about their games on Moky — 我的游戏, 审核进度, 玩家数, 数据 / 报表, 更新, 下架 — or wants to script anything against the Moky developer API."
+compatibility: "Python 3.8+ (standard library only) and network access to clawapps.cn."
 ---
 
 # Manage my games on Moky
 
-The user gets a token themselves: `export MOKY_TOKEN="$(python3 scripts/moky.py token)"`.
+Everything after a game is published: where it stands, how it's doing, shipping updates and taking it down.
+
+## Before you start: sign in (required)
+
+Every Moky skill acts on the user's own Moky account, so it needs their login token.
+
+1. The user registers at https://moky.com.cn (phone number + password) if they haven't.
+2. Ask the user to run this themselves and hand you only the token — never ask for, type or store their password:
+
+   ```bash
+   export MOKY_TOKEN="$(python3 scripts/moky.py token)"
+   ```
+
+3. Tokens last 7 days. Keep the token in the `MOKY_TOKEN` environment variable only: never write it to a file, a commit or a log. If a command answers `login_required` (HTTP 401), the token is missing or expired: ask the user to sign in again instead of retrying.
+
+## When to use this skill
+
+- The user asks how their game is doing, whether it passed review, or for numbers.
+- The user wants to release a new version or take a game down.
+- The user wants to call the Moky developer API from their own code.
+
+When the request is really about something else, hand over to the sibling skill instead:
+
+| The user wants to… | Use |
+|---|---|
+| host a finished game's files on Moky | moky-deploy |
+| plug a game already on their own site into Moky | moky-link |
+| check status, review, stats, update or take down their games | moky-manage |
+| find games to play | moky-find |
+
+## Steps
 
 | Task | Command |
 |---|---|
 | List games, status, players, review state | `python3 scripts/moky.py status` |
-| Daily report (new players, opens) | `python3 scripts/moky.py stats <name> --days 30` |
-| Release an update (cloud deploy) | `python3 scripts/moky.py deploy dist --name <same name> ...` |
-| Release an update (linked game) | `python3 scripts/moky.py submit --key <same key> --name <same name> ...` |
-| Take a game down | `python3 scripts/moky.py remove <name> --yes` — **ask the user first**; the URL stops working immediately |
+| Daily report (new players, opens) | `python3 scripts/moky.py stats NAME --days 30` |
+| Release an update — cloud deploy | `python3 scripts/moky.py deploy dist --name SAME-NAME ...` (see moky-deploy) |
+| Release an update — linked game | `python3 scripts/moky.py submit --key SAME-KEY --name SAME-NAME ...` (see moky-link) |
+| Take a game down | `python3 scripts/moky.py remove NAME --yes` — only after the user explicitly says yes |
 
-Review flow: private → 20 players → in review → approved = public on both Moky sites. Pricing via CLI is coming; for now set prices in the website's 创作中心.
+Review states from `status`: private (fewer than 20 players) → in review → public on both Moky sites, or rejected with a reason. Pricing from the CLI is coming; for now the user sets prices in 创作中心 on the website. The official API is listed in `docs/api.md`.
 
-Official API reference: `docs/api.md`.
+When the user is not around to answer questions, choose sensible values yourself, finish the job, and list every value you chose in the report.
+
+## Report back to the user
+
+Always tell the user:
+
+- the numbers or states you found, in a short table;
+- for updates: the new status and URL;
+- for take-downs: that the URL no longer works.
+
+## If something fails
+
+Look up the error code in `references/errors.md` and follow its fix. Don't loop on the same failing call; if the fix needs the user (sign in again, change their website), stop and tell them exactly what to do. Platform-side errors mean "try again later" — don't resubmit repeatedly.
+
+## Safety
+
+- `remove` takes the game offline immediately and can't be undone: get the user's explicit yes first.
+- Never print, store or commit the token or password.
