@@ -12,3 +12,4 @@ Every API error comes back as JSON with an `error` field (sometimes a `reason` t
 | `too_many` / `too_many_games` | Too many requests today, or the 5-games-per-account limit | Try tomorrow, or ask the user to remove an unused game |
 | `not_found` | No game with that name on this account | Run `status` and use a listed name |
 | `busy` | A deploy or removal of this game is still running | Wait, then check `status` |
+| `bad_response` / cannot connect | Network problem or the site is busy | Wait a moment and retry once; don't loop |

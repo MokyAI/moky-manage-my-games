@@ -27,15 +27,17 @@ Every Moky skill acts on the user's own Moky account, so it needs their login to
 - The user wants to release a new version or take a game down.
 - The user wants to call the Moky developer API from their own code.
 
-When the request is really about something else, hand over to the sibling skill instead:
+When the request is really about something else, hand over to the sibling skill instead (skill name → repo to install):
 
-| The user wants to… | Use |
-|---|---|
-| make a web game (or fix one) so it runs on Moky | moky-build |
-| host a finished game's files on Moky | moky-deploy |
-| plug a game already on their own site into Moky | moky-link |
-| check status, review, stats, reports; update or take down | moky-manage |
-| find games to play | moky-find |
+| The user wants to… | Skill | Repo |
+|---|---|---|
+| make a web game (or fix one) so it runs on Moky | moky-build | MokyAI/moky-build-ai-games |
+| host a finished game's files on Moky | moky-deploy | MokyAI/moky-deploy-ai-games-free |
+| plug a game already on their own site into Moky | moky-link | MokyAI/moky-link-ai-games-free |
+| check status, review, stats, reports; update or take down | moky-manage | MokyAI/moky-manage-my-games |
+| find games to play | moky-find | MokyAI/moky-find-ai-games |
+
+Answer the user in their own language; the tool prints Chinese, so translate what you report when the user writes in another language.
 
 ## Steps
 
@@ -50,10 +52,12 @@ When the request is really about something else, hand over to the sibling skill 
 
 **The improve loop.** Use the report to decide the next move, then act:
 
-- private and short of 20 players → share the play URL (groups, social posts, a short gameplay clip);
+- private and short of 20 players → share the play URL (groups, social posts, a short gameplay clip). Players must sign in to Moky to play a private game, so tell them that when sharing; the developer's own plays don't count toward the 20;
 - rejected → fix what the note says and redeploy with the same name;
 - no opens lately → better cover and intro, or a new feature; redeploy and compare next week's report;
 - falling new players → ship an update; rerun `report` after a week.
+
+The report states its exact date range (Beijing time, rolling days including today) — use those dates when the user says "this week". `status`/`report` show when the game was last deployed or updated; a game that was updated today may have been first published earlier.
 
 Review states from `status`: private (fewer than 20 players) → in review → public on both Moky sites, or rejected with a reason. Pricing from the CLI is coming; for now the user sets prices in 创作中心 on the website. The official API is listed in `docs/api.md`.
 

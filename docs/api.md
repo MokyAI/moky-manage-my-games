@@ -5,8 +5,8 @@
 | 接口 | 方法 | 令牌 | 说明 |
 |---|---|---|---|
 | `/auth/token` | POST `{"phone","password"}` | 否 | 换令牌，返回 `{"ok":true,"token":"clt_…","expires_in":604800}` |
-| `/games/mine` | GET | 是 | 我的游戏：`name, title, status, url, players, public, review, review_note, price…` |
-| `/games/stats?name=&days=30` | GET | 是 | 每天（北京时间）的 `new_players`、`opens`，合计 `players` |
+| `/games/mine` | GET | 是 | 我的游戏：`name, title, intro, cat, status, url, version, updated`（最近一次部署 ／ 更新的时间戳）、`players`（登录后玩过的人数，开发者自己不算）、`public, public_min`（公开门槛，现为 20）、`review, review_note`、`kind`（`deploy` 云部署 ／ `frame` 链接）、`price {mode, credits, trial}`、`credits`（积分收入）、`slow`（部署排队超过 10 分钟）、`cover, cw, ch` |
+| `/games/stats?name=&days=30` | GET | 是 | `days` 取 7–90。每天（北京时间）的 `new_players`（第一次玩）、`opens`（进入次数）、`counted`（同一 IP 24 小时只算一次的进入）、`credits`；合计 `players`；`pay_live`（国内付费是否已开通） |
 | `/games/cover` | POST 图片原始字节 | 是 | 上传封面，返回一次性凭证 `cover` |
 | `/games/upload?name=&title=&intro=&cat=&cover=` | POST zip 原始字节 | 是 | 免费云部署（同名 = 更新） |
 | `/games/remove` | POST `{"name"}` | 是 | 下架 |
